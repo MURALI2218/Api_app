@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bookings</title>
+
+    <style>
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+            background:#f5f5f5;
+            margin:30px;
+        }
+
+        h2{
+            text-align:center;
+            margin-bottom:25px;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            background:#fff;
+            box-shadow:0 5px 15px rgba(0,0,0,.15);
+        }
+
+        th{
+            background:#0d6efd;
+            color:white;
+            padding:12px;
+            text-align:center;
+        }
+
+        td{
+            padding:12px;
+            text-align:center;
+            border-bottom:1px solid #ddd;
+        }
+
+        tr:nth-child(even){
+            background:#f8f9fa;
+        }
+
+        tr:hover{
+            background:#e9ecef;
+        }
+
+        img{
+            width:70px;
+            height:70px;
+            border-radius:8px;
+            object-fit:cover;
+        }
+
+        .profile{
+            width:55px;
+            height:55px;
+            border-radius:50%;
+        }
+    </style>
+
+</head>
+<body>
+
+<h2>Bookings Details</h2>
+
+<table>
+
+    <thead>
+        <tr>
+            <th>Booking ID</th>
+
+            <th>User</th>
+            <th>Email</th>
+            <th>Phone</th>
+            
+            <th>Country</th>
+            <th>State</th>
+            <th>City</th>
+            <th>Weather</th>
+            <th>Days</th>
+            <th>Cost</th>
+            <th>Destination</th>
+
+            <th>Planned Date</th>
+            <th>No. of People</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        {% for booking in bookings %}
+
+        <tr>
+
+            <td>{{ booking.id }}</td>
+
+            <td>{{ booking.userdetail.name }}</td>
+            <td>{{ booking.userdetail.email_id }}</td>
+            <td>{{ booking.userdetail.mobilenumber }}</td>
+
+
+            <td>{{ booking.destination.country.Country }}</td>
+            <td>{{ booking.destination.state }}</td>
+            <td>{{ booking.destination.city }}</td>
+            <td>{{ booking.destination.weather.Weather }}</td>
+            <td>{{ booking.destination.days }}</td>
+            <td>₹ {{ booking.destination.cost }}</td>
+
+            <td>
+                <img src="https://holiday-tours.onrender.com{{ booking.destination.placeimage }}">
+            </td>
+
+            <td>{{ booking.planned_date }}</td>
+            <td>{{ booking.noofpeople }}</td>
+
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+</body>
+</html>
